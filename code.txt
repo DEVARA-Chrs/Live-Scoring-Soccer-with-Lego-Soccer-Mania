@@ -1,0 +1,28 @@
+You are building "Lego Soccer Mania 3D Live Monitor" using modular ES modules (Three.js + TypeScript or clean Vanilla JS + Vite).
+Do NOT output a single monolithic dump unless explicitly requested. Respect this exact file contract so sub-prompts stay 100% compatible:
+
+src/
+  core/
+    eventSchema.ts        # MatchEvent, MatchState, ConnectionStatus
+    stateMachine.ts       # Deduplication, clock, score, possession, reconciliation
+    eventBus.ts           # Typed pub/sub for engine <-> UI <-> audio
+  adapters/
+    simAdapter.ts         # Deterministic autonomous match simulator
+    wsAdapter.ts          # WebSocket/SSE live stream adapter
+    pollAdapter.ts        # REST polling adapter with backoff & rate-limit
+  scene/
+    stadiumBuilder.ts     # Baseplate, studs, goals, nets, stands, floodlights
+    minifigureRig.ts      # Articulated 3D minifigure factory + procedural textures
+    ballPhysics.ts        # 3D soccer ball, spin, loft arc, ground shadow
+    cameraRig.ts          # 360° Orbit + POV presets + damped transitions
+    vfxSystem.ts          # Pooled brick confetti, heatmaps, passing lanes
+  audio/
+    synthAudio.ts         # Web Audio API brick clicks, whistles, crowd swell
+  ui/
+    hudController.ts      # Dark-mode glassmorphic scoreboard, stats, ticker, dock
+  main.ts                 # Lifecycle, DPR cap, pause/resume, error boundary
+
+Rules across all prompts:
+- Use shared geometries/materials and InstancedMesh for repeated assets.
+- Never hardcode magic numbers for pitch dimensions; export PITCH_CONFIG from core/eventSchema.ts.
+- Cap renderer pixelRatio at Math.min(window.devicePixelRatio, 2).
